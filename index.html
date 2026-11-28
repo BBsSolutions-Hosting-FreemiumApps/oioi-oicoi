@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OiCoi OyKoy — Direct ter zake</title>
+    <meta name="description" content="OiCoi OyKoy: direct ter zake, in één oogopslag. go4Earth.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes spin-globe {
+            from { background-position: 0 0; }
+            to { background-position: -400px 0; }
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        #splash-globe {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            /* Eigen textuur in assets/. Gebaseerd op Natural Earth-landdata (publiek domein). */
+            background-image: url('assets/globe.jpg');
+            background-size: 400px 200px;
+            background-repeat: repeat-x;
+            box-shadow:
+                inset -20px -20px 50px rgba(0,0,0,0.7),
+                inset 15px 15px 40px rgba(255,255,255,0.15),
+                0 0 60px 10px rgba(99,102,241,0.5);
+            animation: spin-globe 6s linear infinite;
+        }
+        #splash-text {
+            animation: fade-in-up 0.6s ease-out both;
+            animation-delay: 0.2s;
+        }
+        #splash-screen {
+            transition: opacity 0.8s ease-out;
+        }
+        #splash-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        /* 100vh valt op mobiele Firefox/Safari vaak buiten het zichtbare gebied door de adresbalk */
+        .app-shell {
+            height: 100vh;
+            height: 100dvh;
+        }
+        /* Hero-knoppen zitten in hetzelfde midden als het venster; verberg ze zolang een modal open is. */
+        body:has(.modal-overlay:not(.hidden)) main {
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body class="app-shell w-screen overflow-hidden bg-slate-900 text-white flex flex-col justify-between select-none">
+
+    <!-- SPLASH SCREEN / PRELOADER -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-slate-950">
+        <div id="splash-globe"></div>
+        <p id="splash-text" class="px-4 text-center text-lg sm:text-2xl font-bold tracking-wide text-white">
+            go4Earth = <span class="text-indigo-400">OiCoi OyKoy</span>
+        </p>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                var splash = document.getElementById('splash-screen');
+                splash.classList.add('fade-out');
+                setTimeout(function () {
+                    splash.remove();
+                }, 800);
+            }, 2000);
+        });
+    </script>
+
+    <!-- HEADER (Met verwerkte footer-links) -->
+    <header class="relative w-full p-6 flex justify-between items-center z-20">
+        <!-- Logo -->
+        <div class="text-2xl font-black tracking-wider text-indigo-500">
+            OiCoi OyKoy
+        </div>
+
+        <!-- Menu / Navigatie (Inclusief Footer Info) -->
+        <nav class="hidden md:flex space-x-6 items-center text-sm font-medium">
+            <a href="#home" class="hover:text-indigo-400 transition">Home</a>
+            <button type="button" onclick="openModal('modal-over')" class="hover:text-indigo-400 transition">Over ons</button>
+            <button type="button" onclick="openModal('modal-contact')" class="hover:text-indigo-400 transition">Contact</button>
+
+            <!-- Footer-scheiding & links binnen de header -->
+            <span class="text-slate-700">|</span>
+            <button type="button" onclick="openModal('modal-privacy')" class="text-xs text-slate-400 hover:text-white transition">Privacy</button>
+            <button type="button" onclick="openModal('modal-voorwaarden')" class="text-xs text-slate-400 hover:text-white transition">Voorwaarden</button>
+        </nav>
+
+        <!-- Mobile Menu Knop (voor kleine schermen) -->
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden text-slate-300 hover:text-white focus:outline-none z-30">
+            <svg id="icon-menu" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Mobiel uitklapmenu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-sm border-t border-slate-800 z-20">
+            <nav class="flex flex-col p-4 text-sm font-medium">
+                <a href="#home" onclick="closeMobileMenu()" class="py-2 hover:text-indigo-400 transition">Home</a>
+                <button type="button" onclick="openModal('modal-over'); closeMobileMenu()" class="py-2 text-left hover:text-indigo-400 transition">Over ons</button>
+                <button type="button" onclick="openModal('modal-contact'); closeMobileMenu()" class="py-2 text-left hover:text-indigo-400 transition">Contact</button>
+                <span class="border-t border-slate-800 my-2"></span>
+                <button type="button" onclick="openModal('modal-privacy'); closeMobileMenu()" class="py-2 text-left text-xs text-slate-400 hover:text-white transition">Privacy</button>
+                <button type="button" onclick="openModal('modal-voorwaarden'); closeMobileMenu()" class="py-2 text-left text-xs text-slate-400 hover:text-white transition">Voorwaarden</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO (MAIN - Vult de volledige resterende hoogte) -->
+    <main id="home" class="flex-1 flex flex-col items-center justify-center text-center px-4 z-10">
+        <!-- Sub-badge -->
+        <span class="px-4 py-1.5 text-xs font-semibold tracking-wider text-indigo-400 uppercase bg-indigo-950/80 rounded-full border border-indigo-800/50 mb-4 sm:mb-6">
+            100vh No-Scroll Ervaring
+        </span>
+
+        <!-- Hoofdtitel -->
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-3 sm:mb-4 max-w-3xl leading-tight">
+            Direct ter zake. Enkel wat telt.
+        </h1>
+
+        <!-- Subtitel -->
+        <p class="text-base sm:text-lg text-slate-400 max-w-xl mb-6 sm:mb-8">
+            Geen overbodige content of nodeloos gescroll. Alles in één krachtige en overzichtelijke oogopslag.
+        </p>
+
+        <!-- Actieknoppen -->
+        <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <button type="button" onclick="openModal('modal-actie')" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition transform active:scale-95 cursor-pointer">
+                Aan de slag
+            </button>
+            <button type="button" onclick="openModal('modal-info')" class="px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition transform active:scale-95 cursor-pointer">
+                Meer informatie
+            </button>
+        </div>
+    </main>
+
+    <!-- Subtiele onderrand om de 100vh optisch af te kaderen -->
+    <div class="w-full h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-20"></div>
+
+    <!-- MODALS (overlays, houden de pagina zelf binnen 100vh zonder scroll) -->
+    <div id="modal-over" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-over')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-over')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Over ons</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                OiCoi OyKoy is een fris, no-nonsense merk dat gelooft in eenvoud en snelheid. Wij bouwen digitale ervaringen zonder afleiding: direct ter zake, precies wat je nodig hebt, in één oogopslag.
+            </p>
+        </div>
+    </div>
+
+    <div id="modal-contact" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-contact')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-contact')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Contact</h2>
+            <ul class="text-sm text-slate-300 leading-relaxed space-y-2">
+                <li>E-mail: <a href="mailto:info@myfreemium.app" class="text-indigo-400 hover:underline">info@myfreemium.app</a></li>
+                <li>Website: <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">b-t-w.top</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="modal-privacy" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-privacy')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-privacy')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Privacy</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                OiCoi OyKoy respecteert je privacy. We verzamelen enkel gegevens die nodig zijn om onze dienstverlening te leveren en te verbeteren, en delen deze nooit met derden zonder jouw toestemming. Vragen over je gegevens? Mail naar <a href="mailto:info@myfreemium.app" class="text-indigo-400 hover:underline">info@myfreemium.app</a>.
+            </p>
+        </div>
+    </div>
+
+    <div id="modal-voorwaarden" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-voorwaarden')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-voorwaarden')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Voorwaarden</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Door deze website te gebruiken ga je akkoord met onze algemene voorwaarden. Alle content is eigendom van OiCoi OyKoy, tenzij anders vermeld. De wereldbol op het startscherm is een eigen weergave op basis van Natural Earth-landdata (publiek domein). Voorwaarden kunnen op elk moment gewijzigd worden; de meest recente versie is steeds via deze pagina te raadplegen.
+            </p>
+        </div>
+    </div>
+
+    <div id="modal-actie" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-actie')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-actie')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Aan de slag</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                OiCoi OyKoy begint met één concrete vraag: wat moet in één oogopslag duidelijk zijn?
+            </p>
+            <ol class="text-sm text-slate-300 leading-relaxed space-y-2 list-decimal list-inside mb-5">
+                <li>Schrijf in twee zinnen wat je bezoeker moet doen of begrijpen.</li>
+                <li>Mail dat naar <a href="mailto:info@myfreemium.app" class="text-indigo-400 hover:underline">info@myfreemium.app</a>.</li>
+                <li>Of bekijk eerst voorbeelden op <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">b-t-w.top</a>.</li>
+            </ol>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="mailto:info@myfreemium.app" class="px-4 py-2.5 text-center bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl transition">Stuur een mail</a>
+                <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 text-center bg-slate-700 hover:bg-slate-600 text-slate-100 text-sm font-semibold rounded-xl border border-slate-600 transition">Open b-t-w.top</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-info" class="modal-overlay hidden fixed inset-0 z-40 flex items-center justify-center bg-black/70 px-4" onclick="closeModalOnOverlay(event, 'modal-info')">
+        <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-md w-full p-6 relative max-h-[80vh] overflow-y-auto">
+            <button type="button" onclick="closeModal('modal-info')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-white leading-none">&times;</button>
+            <h2 class="text-xl font-bold text-indigo-400 mb-3">Meer informatie</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                OiCoi OyKoy maakt digitale ervaringen zonder omwegen. De hele boodschap past op één scherm: geen lange pagina en geen knoppen die nergens heen gaan.
+            </p>
+            <ul class="text-sm text-slate-300 leading-relaxed space-y-2 list-disc list-inside mb-3">
+                <li><span class="text-white">go4Earth</span> is de lijn van OiCoi OyKoy: helder, rond en direct.</li>
+                <li>Splash, hero en vensters blijven binnen de schermhoogte, ook op mobiel.</li>
+                <li>Over ons, contact, privacy en voorwaarden open je in hetzelfde scherm.</li>
+            </ul>
+            <p class="text-sm text-slate-300 leading-relaxed">
+                Vragen? Mail <a href="mailto:info@myfreemium.app" class="text-indigo-400 hover:underline">info@myfreemium.app</a> of kijk op <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">b-t-w.top</a>.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+        function closeModalOnOverlay(event, id) {
+            if (event.target.id === id) closeModal(id);
+        }
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            document.getElementById('icon-menu').classList.toggle('hidden');
+            document.getElementById('icon-close').classList.toggle('hidden');
+        }
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+            document.getElementById('icon-menu').classList.remove('hidden');
+            document.getElementById('icon-close').classList.add('hidden');
+        }
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(function (m) {
+                    m.classList.add('hidden');
+                });
+                closeMobileMenu();
+            }
+        });
+    </script>
+
+</body>
+</html>
