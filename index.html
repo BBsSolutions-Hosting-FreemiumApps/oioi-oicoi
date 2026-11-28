@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OiCoi OyKoy — Webdesign, live HTML &amp; slimme hosting</title>
+    <meta name="description" content="OiCoi OyKoy: webdesign dat opvalt, HTML automatisch live, hosting met ingebouwde automatisering, en ombouw naar Gutenberg, Elementor of Crocoblock vanaf €6 per pagina.">
+    <meta property="og:title" content="OiCoi OyKoy — Design dat doorstuurt. HTML live in minuten.">
+    <meta property="og:description" content="Webdesign studio + hosting met slimme koppelingen. Upload HTML → live. Optioneel bewerkbaar maken in je page builder vanaf €6.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'system-ui', 'sans-serif'] },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+                        'marquee': 'marquee 28s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: '0.45' },
+                            '50%': { opacity: '0.85' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', system-ui, sans-serif;
+            background: #030712;
+        }
+        .mesh-bg {
+            background:
+                radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.35), transparent),
+                radial-gradient(ellipse 60% 40% at 90% 10%, rgba(34, 211, 238, 0.2), transparent),
+                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(244, 114, 182, 0.12), transparent),
+                #030712;
+        }
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #a5b4fc 0%, #22d3ee 45%, #f472b6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            box-shadow: 0 12px 40px -8px rgba(99, 102, 241, 0.55);
+        }
+        .btn-primary:hover {
+            filter: brightness(1.08);
+        }
+        .card-hover {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(129, 140, 248, 0.45);
+            box-shadow: 0 20px 50px -20px rgba(99, 102, 241, 0.45);
+        }
+        .pipeline-dot::after {
+            content: '';
+            position: absolute;
+            right: -1.25rem;
+            top: 50%;
+            width: 1rem;
+            height: 2px;
+            background: linear-gradient(90deg, #6366f1, transparent);
+        }
+        @media (max-width: 768px) {
+            .pipeline-dot::after { display: none; }
+        }
+    </style>
+</head>
+<body class="mesh-bg text-slate-100 antialiased selection:bg-indigo-500/40">
+
+    <!-- Sticky header -->
+    <header class="sticky top-0 z-50 border-b border-white/5 glass">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
+            <a href="#home" class="text-xl sm:text-2xl font-black tracking-tight text-indigo-400 shrink-0">OiCoi OyKoy</a>
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#design" class="hover:text-white transition">Design</a>
+                <a href="#hosting" class="hover:text-white transition">Hosting &amp; flows</a>
+                <a href="#live" class="hover:text-white transition">HTML live</a>
+                <a href="#ombouw" class="hover:text-white transition">Ombouw</a>
+                <a href="#prijzen" class="hover:text-white transition">Prijzen</a>
+            </nav>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" id="btn-share" class="hidden sm:inline-flex px-3 py-2 text-xs font-semibold rounded-lg border border-slate-600 text-slate-300 hover:border-indigo-500 hover:text-white transition">Deel deze pagina</button>
+                <a href="#contact" class="btn-primary px-4 py-2.5 text-sm font-bold rounded-xl text-white transition active:scale-95">Gratis intake</a>
+                <button type="button" id="menu-toggle" class="lg:hidden p-2 text-slate-300 hover:text-white" aria-label="Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/5 px-4 py-3 glass">
+            <nav class="flex flex-col gap-2 text-sm font-medium">
+                <a href="#design" class="py-2 text-slate-300">Design</a>
+                <a href="#hosting" class="py-2 text-slate-300">Hosting &amp; flows</a>
+                <a href="#live" class="py-2 text-slate-300">HTML live</a>
+                <a href="#ombouw" class="py-2 text-slate-300">Ombouw</a>
+                <a href="#prijzen" class="py-2 text-slate-300">Prijzen</a>
+                <a href="#contact" class="py-2 text-indigo-400 font-bold">Gratis intake</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="relative overflow-hidden">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-indigo-600/20 blur-[100px] animate-pulse-glow"></div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 relative">
+            <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-indigo-950/80 text-indigo-300 border border-indigo-800/50">Webdesign studio</span>
+                <span class="px-3 py-1 text-xs font-bold uppercase tracking-wider rounded-full bg-cyan-950/50 text-cyan-300 border border-cyan-800/40">Gemaakt om door te sturen</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight max-w-4xl mb-6">
+                Design dat <span class="text-gradient">viraal voelt</span>.<br class="hidden sm:block">
+                HTML live. Automatisering inbegrepen.
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mb-10 leading-relaxed">
+                OiCoi OyKoy bouwt websites die opvallen, zet je HTML automatisch online, en levert hosting waar slimme koppelingen al draaien — zonder dat jij in technische panelen verdwijnt.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                <a href="#contact" class="btn-primary inline-flex justify-center px-8 py-4 text-base font-bold rounded-2xl text-white transition active:scale-[0.98]">Start je project</a>
+                <a href="#live" class="inline-flex justify-center px-8 py-4 text-base font-semibold rounded-2xl border border-slate-600 text-slate-200 hover:bg-slate-800/60 transition">Zo werkt HTML → live</a>
+            </div>
+
+            <!-- Viral stats strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="glass rounded-2xl p-4 sm:p-5 card-hover">
+                    <p class="text-2xl sm:text-3xl font-black text-white">100%</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Focus op eerste indruk &amp; shareability</p>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5 card-hover">
+                    <p class="text-2xl sm:text-3xl font-black text-cyan-300">&lt;5 min</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Van HTML-bestand naar live pagina</p>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5 card-hover">
+                    <p class="text-2xl sm:text-3xl font-black text-indigo-300">€6–12</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Ombouw naar bewerkbare builder per pagina</p>
+                </div>
+                <div class="glass rounded-2xl p-4 sm:p-5 card-hover">
+                    <p class="text-2xl sm:text-3xl font-black text-pink-300">24/7</p>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Flows op hosting (forms, mail, CRM)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Marquee social proof -->
+        <div class="border-y border-white/5 bg-slate-950/40 overflow-hidden py-3">
+            <div class="flex whitespace-nowrap animate-marquee text-sm text-slate-500 font-medium">
+                <span class="mx-8">✦ Pixel-perfect design</span>
+                <span class="mx-8">✦ Automatische deploy</span>
+                <span class="mx-8">✦ Gutenberg · Elementor · Crocoblock</span>
+                <span class="mx-8">✦ Geen losse plugins-spaghetti</span>
+                <span class="mx-8">✦ go4Earth — helder &amp; direct</span>
+                <span class="mx-8">✦ Pixel-perfect design</span>
+                <span class="mx-8">✦ Automatische deploy</span>
+                <span class="mx-8">✦ Gutenberg · Elementor · Crocoblock</span>
+                <span class="mx-8">✦ Geen losse plugins-spaghetti</span>
+                <span class="mx-8">✦ go4Earth — helder &amp; direct</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Design -->
+    <section id="design" class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <p class="text-indigo-400 font-bold text-sm uppercase tracking-widest mb-3">Waarom OiCoi OyKoy</p>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-6 max-w-3xl">Webdesign dat je merk laat <span class="text-gradient">knallen</span></h2>
+            <p class="text-slate-400 text-lg max-w-2xl mb-12">Geen template-boulevard. Wij ontwerpen pagina’s met sterke hooks, snelle laadtijd en een look die mensen screenshotten en doorsturen — precies wat je nodig hebt als designbedrijf zichtbaar wil worden.</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <article class="glass rounded-3xl p-8 card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-600/30 flex items-center justify-center text-2xl mb-5">⚡</div>
+                    <h3 class="text-xl font-bold mb-3">Hook-first layouts</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Hero, bewijs en actie in één flow. Gebouwd voor aandacht op social en in de inbox.</p>
+                </article>
+                <article class="glass rounded-3xl p-8 card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-600/20 flex items-center justify-center text-2xl mb-5">🎯</div>
+                    <h3 class="text-xl font-bold mb-3">Conversie zonder ruis</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Elke sectie heeft één job: vertrouwen, uitleg of klik. Geen eindeloos scrollen zonder punt.</p>
+                </article>
+                <article class="glass rounded-3xl p-8 card-hover">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-600/20 flex items-center justify-center text-2xl mb-5">📱</div>
+                    <h3 class="text-xl font-bold mb-3">Mobile-first prestige</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Het merk voelt premium op telefoon — waar het meeste verkeer en shares vandaan komen.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hosting & automation flows -->
+    <section id="hosting" class="py-20 sm:py-28 bg-slate-950/50 border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-cyan-400 font-bold text-sm uppercase tracking-widest mb-3">Hosting + slimme flows</p>
+                    <h2 class="text-3xl sm:text-4xl font-black mb-6">Automatisering op je hosting,<br><span class="text-slate-400 font-bold">zonder ingewikkelde termen</span></h2>
+                    <p class="text-slate-400 text-lg mb-6 leading-relaxed">
+                        Wij hosten je site én zetten kant-en-klare <strong class="text-white font-semibold">workflow-koppelingen</strong> neer: formulier ingevuld → bevestigingsmail → CRM of spreadsheet → interne alert. Alles draait op onze automation-hub — jij hoeft geen expert te worden in backend-tools.
+                    </p>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex gap-3"><span class="text-indigo-400">✓</span> Lead-capture en opvolging automatisch</li>
+                        <li class="flex gap-3"><span class="text-indigo-400">✓</span> Koppelingen met mail, webhooks en populaire SaaS</li>
+                        <li class="flex gap-3"><span class="text-indigo-400">✓</span> Beveiligd, schaalbaar, beheerd door OiCoi OyKoy</li>
+                    </ul>
+                </div>
+                <div class="glass rounded-3xl p-8 sm:p-10 relative animate-float">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Live flow (voorbeeld)</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-600/40 flex items-center justify-center text-sm font-bold">1</span>
+                            <div>
+                                <p class="font-semibold">Bezoeker vult formulier in</p>
+                                <p class="text-xs text-slate-500">Op je design-landing</p>
+                            </div>
+                        </div>
+                        <div class="ml-5 border-l-2 border-indigo-800/50 h-4"></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-cyan-600/30 flex items-center justify-center text-sm font-bold">2</span>
+                            <div>
+                                <p class="font-semibold">Automation-hub verwerkt</p>
+                                <p class="text-xs text-slate-500">Validatie, routing, logging</p>
+                            </div>
+                        </div>
+                        <div class="ml-5 border-l-2 border-indigo-800/50 h-4"></div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-10 h-10 rounded-xl bg-pink-600/30 flex items-center justify-center text-sm font-bold">3</span>
+                            <div>
+                                <p class="font-semibold">Mail + CRM + team ping</p>
+                                <p class="text-xs text-slate-500">Binnen seconden, zonder handwerk</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HTML to live -->
+    <section id="live" class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <p class="text-indigo-400 font-bold text-sm uppercase tracking-widest mb-3">HTML → live</p>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-6">Upload HTML. <span class="text-gradient">Automatisch online.</span></h2>
+            <p class="text-slate-400 text-lg max-w-2xl mb-12">Lever je design als HTML op — wij publiceren het direct naar je domein. Geen handmatig FTP-gedoe, geen wachten op een developer voor elke kleine pagina.</p>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <div class="relative glass rounded-2xl p-6 pipeline-dot">
+                    <p class="text-3xl font-black text-indigo-400 mb-2">01</p>
+                    <p class="font-bold mb-1">HTML aanleveren</p>
+                    <p class="text-xs text-slate-500">Eén bestand of complete map</p>
+                </div>
+                <div class="relative glass rounded-2xl p-6 pipeline-dot">
+                    <p class="text-3xl font-black text-cyan-400 mb-2">02</p>
+                    <p class="font-bold mb-1">Auto-deploy</p>
+                    <p class="text-xs text-slate-500">Build &amp; publish naar hosting</p>
+                </div>
+                <div class="relative glass rounded-2xl p-6 pipeline-dot">
+                    <p class="text-3xl font-black text-pink-400 mb-2">03</p>
+                    <p class="font-bold mb-1">Live op je URL</p>
+                    <p class="text-xs text-slate-500">SSL, snel, meetbaar</p>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <p class="text-3xl font-black text-emerald-400 mb-2">04</p>
+                    <p class="font-bold mb-1">Optioneel: ombouw</p>
+                    <p class="text-xs text-slate-500">Naar bewerkbare builder →</p>
+                </div>
+            </div>
+
+            <div class="glass rounded-3xl p-8 sm:p-10 border-indigo-500/20">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2">Perfect voor agencies &amp; snelle campagnes</h3>
+                        <p class="text-slate-400 text-sm max-w-xl">Lanceringspagina’s, A/B-tests, landings voor ads — live zonder WordPress-first traject. Later alsnog bewerkbaar maken kan altijd.</p>
+                    </div>
+                    <a href="#contact" class="shrink-0 btn-primary inline-flex justify-center px-6 py-3.5 font-bold rounded-xl text-white">HTML live zetten</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ombouw service -->
+    <section id="ombouw" class="py-20 sm:py-28 bg-slate-950/50 border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <p class="text-pink-400 font-bold text-sm uppercase tracking-widest mb-3">Extra service</p>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-6">Van HTML naar <span class="text-gradient">bewerkbaar</span></h2>
+            <p class="text-slate-400 text-lg max-w-2xl mb-12">
+                Wil je zelf teksten, blokken of secties aanpassen zonder code? Wij bouwen je HTML-page om naar een bewerkbare pagina in <strong class="text-white">Gutenberg</strong>, <strong class="text-white">Elementor</strong> of <strong class="text-white">Crocoblock</strong> — pixel-nauwkeurig waar het kan, praktisch waar het moet.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass rounded-3xl p-8 card-hover border-emerald-500/20">
+                    <p class="text-sm font-bold text-emerald-400 mb-2">Eenvoudige pagina</p>
+                    <p class="text-4xl font-black mb-4">€6<span class="text-lg text-slate-500 font-medium"> / pagina</span></p>
+                    <ul class="text-sm text-slate-400 space-y-2 mb-6">
+                        <li>• 1 hero + enkele secties</li>
+                        <li>• Keuze: Gutenberg, Elementor of Crocoblock</li>
+                        <li>• Teksten &amp; afbeeldingen bewerkbaar</li>
+                    </ul>
+                </div>
+                <div class="glass rounded-3xl p-8 card-hover border-indigo-500/40 ring-1 ring-indigo-500/30">
+                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-2">Meest gekozen</p>
+                    <p class="text-sm font-bold text-indigo-400 mb-2">Standaard pagina</p>
+                    <p class="text-4xl font-black mb-4">€9<span class="text-lg text-slate-500 font-medium"> / pagina</span></p>
+                    <ul class="text-sm text-slate-400 space-y-2 mb-6">
+                        <li>• Meerdere secties + formulier</li>
+                        <li>• Herbruikbare blocks/widgets</li>
+                        <li>• Klaar voor je bestaande theme</li>
+                    </ul>
+                </div>
+                <div class="glass rounded-3xl p-8 card-hover border-pink-500/20">
+                    <p class="text-sm font-bold text-pink-400 mb-2">Complexe pagina</p>
+                    <p class="text-4xl font-black mb-4">€12<span class="text-lg text-slate-500 font-medium"> / pagina</span></p>
+                    <ul class="text-sm text-slate-400 space-y-2 mb-6">
+                        <li>• Animaties, tabs, sliders</li>
+                        <li>• Dynamische lijsten / CPT-koppeling</li>
+                        <li>• Crocoblock dynamic tags waar nodig</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="text-center text-slate-500 text-sm mt-8">Prijzen per HTML-pagina. Combinatie met hosting + live-deploy kan voordeliger in pakket — vraag naar maatwerk.</p>
+        </div>
+    </section>
+
+    <!-- Pricing overview -->
+    <section id="prijzen" class="py-20 sm:py-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="text-3xl sm:text-4xl font-black text-center mb-4">Alles in één studio</h2>
+            <p class="text-slate-400 text-center max-w-xl mx-auto mb-12">Design, hosting met flows, HTML-live en optionele builder-ombouw — zodat jij één aanspreekpunt hebt.</p>
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="glass rounded-3xl p-8">
+                    <h3 class="text-lg font-bold text-indigo-300 mb-4">Inbegrepen in samenwerking</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex gap-2"><span class="text-indigo-400">✓</span> Custom webdesign &amp; branding alignment</li>
+                        <li class="flex gap-2"><span class="text-indigo-400">✓</span> Hosting met automation-hub</li>
+                        <li class="flex gap-2"><span class="text-indigo-400">✓</span> Automatische HTML → live publish</li>
+                        <li class="flex gap-2"><span class="text-indigo-400">✓</span> SSL, monitoring, basis-support</li>
+                    </ul>
+                </div>
+                <div class="glass rounded-3xl p-8 border-cyan-500/20">
+                    <h3 class="text-lg font-bold text-cyan-300 mb-4">Add-on per pagina</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex gap-2"><span class="text-cyan-400">+</span> Ombouw naar Gutenberg</li>
+                        <li class="flex gap-2"><span class="text-cyan-400">+</span> Ombouw naar Elementor</li>
+                        <li class="flex gap-2"><span class="text-cyan-400">+</span> Ombouw naar Crocoblock</li>
+                        <li class="flex gap-2"><span class="text-cyan-400">€</span> <strong class="text-white">6 – 12</strong> afhankelijk van complexiteit</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-16 sm:py-20 border-t border-white/5">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-3xl font-black mb-8 text-center">Veelgestelde vragen</h2>
+            <div class="space-y-4">
+                <details class="glass rounded-2xl p-5 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">Moet ik zelf automatisering configureren?<span class="text-slate-500 group-open:rotate-45 transition">+</span></summary>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Nee. Wij leveren hosting mét werkende koppelingen. Jij geeft aan wat er moet gebeuren na een lead of bestelling; wij bouwen en beheren de flows op onze hub.</p>
+                </details>
+                <details class="glass rounded-2xl p-5 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">Hoe snel staat mijn HTML live?<span class="text-slate-500 group-open:rotate-45 transition">+</span></summary>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">In de meeste gevallen binnen enkele minuten na goedkeuring en upload. Grote mappen of eerste domeinkoppeling kunnen iets langer duren.</p>
+                </details>
+                <details class="glass rounded-2xl p-5 group">
+                    <summary class="font-semibold cursor-pointer list-none flex justify-between items-center">Welke builder is het beste?<span class="text-slate-500 group-open:rotate-45 transition">+</span></summary>
+                    <p class="text-slate-400 text-sm mt-3 leading-relaxed">Hangt af van je stack: Gutenberg als je native WordPress wilt, Elementor voor visueel bouwen, Crocoblock voor dynamic content. Wij adviseren eerlijk — geen upsell naar de duurste optie.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / viral CTA -->
+    <section id="contact" class="py-20 sm:py-28 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-indigo-950/80 to-transparent pointer-events-none"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-6">Klaar om op te vallen?</h2>
+            <p class="text-slate-400 text-lg mb-8">Vertel kort je project: design, aantal HTML-pagina’s, en of je ombouw naar een builder wilt. We reageren snel met een concreet voorstel.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                <a href="mailto:info@myfreemium.app?subject=OiCoi%20OyKoy%20-%20Intake%20webdesign%20%26%20hosting" class="btn-primary inline-flex justify-center px-8 py-4 text-base font-bold rounded-2xl text-white">Mail info@myfreemium.app</a>
+                <a href="https://b-t-w.top" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center px-8 py-4 text-base font-semibold rounded-2xl border border-slate-600 hover:bg-slate-800/50 transition">Bekijk voorbeelden</a>
+            </div>
+            <p id="share-toast" class="hidden text-sm text-emerald-400 font-medium">Link gekopieerd — stuur door naar je team! 🚀</p>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/5 py-10 text-center text-sm text-slate-500">
+        <p class="font-bold text-indigo-400 text-lg mb-2">OiCoi OyKoy</p>
+        <p>Webdesign · Hosting met flows · HTML live · Builder-ombouw</p>
+        <p class="mt-4"><a href="mailto:info@myfreemium.app" class="hover:text-indigo-400 transition">info@myfreemium.app</a> · <a href="https://b-t-w.top" class="hover:text-indigo-400 transition" target="_blank" rel="noopener noreferrer">b-t-w.top</a></p>
+        <p class="mt-4 text-xs text-slate-600">© 2026 OiCoi OyKoy · go4Earth</p>
+    </footer>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('#mobile-menu a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        var shareBtn = document.getElementById('btn-share');
+        var toast = document.getElementById('share-toast');
+        if (shareBtn && navigator.clipboard) {
+            shareBtn.addEventListener('click', function () {
+                var url = window.location.href;
+                navigator.clipboard.writeText(url).then(function () {
+                    toast.classList.remove('hidden');
+                    setTimeout(function () { toast.classList.add('hidden'); }, 3000);
+                });
+            });
+        } else if (shareBtn) {
+            shareBtn.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
